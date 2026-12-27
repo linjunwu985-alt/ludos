@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>全部机制 · LUDOS</title>
+<meta name="description" content="按六个层级浏览全部 64 个核心玩法机制，每张卡片只保留画面、名字与出处游戏，可按名称、类别或游戏搜索。">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#090a0e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="全部机制 · LUDOS">
+<meta property="og:description" content="按六个层级浏览全部 64 个核心玩法机制，每张卡片只保留画面、名字与出处游戏，可按名称、类别或游戏搜索。">
+<meta property="og:image" content="https://linjunwu985-alt.github.io/ludos/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="全部机制 · LUDOS">
+<meta name="twitter:description" content="按六个层级浏览全部 64 个核心玩法机制，每张卡片只保留画面、名字与出处游戏，可按名称、类别或游戏搜索。">
+<meta name="twitter:image" content="https://linjunwu985-alt.github.io/ludos/assets/og-cover.jpg">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/roboto-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/visual.css">
+<script>try{var t=localStorage.getItem("ludos-v2-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+
+</head>
+<body class="v-page v-browse-page" data-lexicon-base="../../lexicon/" data-asset-base="../../">
+<a class="v-skip" href="#main">跳到正文</a>
+<header class="v-nav" id="v-nav">
+  <div class="v-nav__inner">
+    <a class="v-brand" href="../../lexicon/" aria-label="LUDOS 精选首页"><span class="v-brand__orb" aria-hidden="true"><i></i></span><span>LUDOS</span></a>
+    <nav class="v-nav__links" aria-label="主导航">
+      <a href="../../lexicon/">精选</a>
+      <a href="../../lexicon/browse/" aria-current="page">全部机制</a>
+      <a href="../../graph/">星图</a>
+      <a href="../../method/">方法</a>
+    </nav>
+    <div class="v-nav__actions">
+      <button class="v-nav__search" type="button" data-search-open aria-label="搜索全部机制">
+        <svg class="v-ic " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span><kbd>⌘K</kbd>
+      </button>
+      <button class="v-nav__icon" type="button" data-theme-toggle aria-label="在深色与浅色主题之间切换">
+        <svg class="v-ic v-ic-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="v-ic v-ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+      </button>
+      <button class="v-nav__icon v-nav__menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="v-mobile-menu" aria-label="打开菜单">
+        <svg class="v-ic " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="v-nav__mobile" id="v-mobile-menu" hidden>
+    <a href="../../lexicon/">精选 12 帧</a>
+    <a href="../../lexicon/browse/">全部 64 个机制</a>
+    <a href="../../graph/">机制星图</a>
+    <a href="../../method/">方法与可信度</a>
+    <button type="button" data-search-open><svg class="v-ic " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> 搜索全部机制</button>
+  </div>
+</header>
+
+
+
+<main id="main" class="v-browse">
+  <section class="v-browse-head">
+    <div class="v-wrap">
+      <p class="v-eyebrow">全部机制 · 64 FRAMES</p>
+      <h1 class="v-h1">64 个机制，<span>按层级排好。</span></h1>
+      <p class="v-lead">每张卡片只保留画面、名字和出处游戏。点开任意一张，再看完整拆解。</p>
+    </div>
+  </section>
+  <div class="v-browse-bar" id="v-browse-bar">
+    <div class="v-wrap v-browse-bar__inner">
+      <div class="v-filter">
+        <svg class="v-ic " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="b-q" type="search" placeholder="搜中文、英文、游戏或类别…" aria-label="筛选机制" autocomplete="off" spellcheck="false">
+        <button class="v-filter__clear" type="button" data-b-clear aria-label="清空搜索" hidden><svg class="v-ic " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="v-chips" id="b-layers" role="group" aria-label="按层级筛选">
+        <button class="v-chip is-on" type="button" data-b-layer="">全部 <em>64</em></button>
+        <button class="v-chip ln-L0" type="button" data-b-layer="L0"><i></i>L0 手感 <em>11</em></button><button class="v-chip ln-L1" type="button" data-b-layer="L1"><i></i>L1 微循环 <em>11</em></button><button class="v-chip ln-L2" type="button" data-b-layer="L2"><i></i>L2 经济 <em>11</em></button><button class="v-chip ln-L3" type="button" data-b-layer="L3"><i></i>L3 信息 <em>11</em></button><button class="v-chip ln-L4" type="button" data-b-layer="L4"><i></i>L4 空间 <em>10</em></button><button class="v-chip ln-L5" type="button" data-b-layer="L5"><i></i>L5 生态 <em>10</em></button>
+      </div>
+      <p class="v-browse-count" id="b-count" aria-live="polite">64 张画面</p>
+    </div>
+  </div>
+  <div class="v-wrap v-browse-body" id="b-results">
+    <section class="v-layer-sec ln-L0" id="b-L0" data-b-section="L0">
+      <header class="v-layer-sec__head">
+        <span class="v-layer-sec__code">L0</span>
+        <div class="v-layer-sec__copy">
+          <h2>核心动词与手感</h2>
+          <p><span class="v-layer-sec__en">Core verbs &amp; feel</span> · 按下按键后的几百毫秒里发生了什么？</p>
+        </div>
+        <span class="v-layer-sec__n">11 帧</span>
+      </header>
+      <div class="v-grid"><a class="v-tile ln-L0" href="../parry-deflection/" data-b-layer="L0" data-search="格挡与弹反 parry &amp; timed deflection 攻防判定 l0 核心动词与手感 防守不再只是被动挨打：掐准时机挡下攻击，就能换来一次反击的机会。 只狼：影逝二度 sekiro: shadows die twice action souls-like fighting rhythm-combat">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/parry-deflection.webp" alt="《只狼：影逝二度》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L0</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">攻防判定</span>
+    <span class="v-tile__name">格挡与弹反</span>
+    <span class="v-tile__game">《只狼：影逝二度》</span>
+  </span>
+</a><a class="v-tile ln-L0" href="../iframes-dodge-roll/" data-b-layer="L0" data-search="闪避与翻滚 invincibility-frame (i-frame) dodge 攻防判定 l0 核心动词与手感 翻滚或闪避的一小段时间里角色不会受伤，玩家靠掐准时机躲开大范围攻击。 猎天使魔女 bayonetta souls-like action roguelike bullet-hell">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/iframes-dodge-roll.webp" alt="《猎天使魔女》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L0</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">攻防判定</span>
+    <span class="v-tile__name">闪避与翻滚</span>
+    <span class="v-tile__game">《猎天使魔女》</span>
+  </span>
+</a><a class="v-tile ln-L0" href="../hitstop-cancel-chain/" data-b-layer="L0" data-search="顿帧与连招取消 hitstop, cancel routes &amp; juice 打击感 l0 核心动词与手感 命中的瞬间画面停一下，再允许接下一招，打击感和连招空间都从这里来。 鬼泣 5 devil may cry 5 fighting character-action platformer beat-em-up">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/hitstop-cancel-chain.webp" alt="《鬼泣 5》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L0</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">打击感</span>
+    <span class="v-tile__name">顿帧与连招取消</span>
+    <span class="v-tile__game">《鬼泣 5》</span>
+  </span>
+</a><a class="v-tile ln-L0" href="../commitment-animation/" data-b-layer="L0" data-search="不可取消的出招 animation commitment 出招节奏 l0 核心动词与手感 出招后有一段时间不能取消，按之前要想清楚，不能闭着眼乱按。 怪物猎人：世界 monster hunter: world souls-like monster-hunter fighting">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/commitment-animation.webp" alt="《怪物猎人：世界》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L0</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">出招节奏</span>
+    <span class="v-tile__name">不可取消的出招</span>
+    <span class="v-tile__game">《怪物猎人：世界》</span>
+  </span>
+</a><a class="v-tile ln-L0" href="../coyote-input-buffer/" data-b-layer="L0" data-search="土狼时间与输入缓冲 coyote time, input buffering &amp; corner correction 手感宽容 l0 核心动词与手感 刚离开平台的一瞬间还能跳，落地前按的跳跃也会生效，手感比物理判定更宽容。 蔚蓝 celeste platformer action metroidvania fighting">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/coyote-input-buffer.webp" alt="《蔚蓝》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L0</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">手感宽容</span>
+    <span class="v-tile__name">土狼时间与输入缓冲</span>
+    <span class="v-tile__game">《蔚蓝》</span>
+  </span>
+</a><a class="v-tile ln-L0" href="../telegraphed-windup/" data-b-layer="L0" data-search="攻击前摇与预警 telegraphed windup &amp; multi-modal signifiers 出招节奏 l0 核心动词与手感 敌人出手前给足够清楚的提示，玩家死了知道是自己没看懂，而不是被偷袭。 艾尔登法环 elden ring action souls-like boss-rush mmo-raid">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/telegraphed-windup.webp" alt="《艾尔登法环》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L0</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">出招节奏</span>
+    <span class="v-tile__name">攻击前摇与预警</span>
+    <span class="v-tile__game">《艾尔登法环》</span>
+  </span>
+</a><a class="v-tile ln-L0" href="../stamina-commitment/" data-b-layer="L0" data-search="精力条 shared stamina budget 出招节奏 l0 核心动词与手感 攻击、防御、闪避共用一条精力，玩家得决定什么时候贪一刀、什么时候收手。 黑暗之魂 3 dark souls iii souls-like survival monster-hunter fighting">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/stamina-commitment.webp" alt="《黑暗之魂 3》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L0</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">出招节奏</span>
+    <span class="v-tile__name">精力条</span>
+    <span class="v-tile__game">《黑暗之魂 3》</span>
+  </span>
+</a><a class="v-tile ln-L0" href="../momentum-portal-conservation/" data-b-layer="L0" data-search="动量保持 momentum conservation &amp; movement chaining 手感宽容 l0 核心动词与手感 跑、滑、跳之间保留速度，移动本身成为值得练的技术，而不只是赶路。 泰坦天降 2 titanfall 2 fps platformer puzzle parkour">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/momentum-portal-conservation.webp" alt="《泰坦天降 2》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L0</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">手感宽容</span>
+    <span class="v-tile__name">动量保持</span>
+    <span class="v-tile__game">《泰坦天降 2》</span>
+  </span>
+</a><a class="v-tile ln-L0" href="../tactical-time-dilation/" data-b-layer="L0" data-search="子弹时间 tactical time dilation &amp; active pause 时间控制 l0 核心动词与手感 需要规划的时候把时间放慢或停住，下完指令再回到实时执行。 superhot superhot action-rpg tactical fps hybrid-deckbuilder">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/tactical-time-dilation.webp" alt="《SUPERHOT》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L0</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">时间控制</span>
+    <span class="v-tile__name">子弹时间</span>
+    <span class="v-tile__game">《SUPERHOT》</span>
+  </span>
+</a><a class="v-tile ln-L0" href="../auto-fire-movement-focus/" data-b-layer="L0" data-search="自动攻击与走位 auto-fire &amp; movement-only focus 操作简化 l0 核心动词与手感 去掉瞄准和连按的负担，玩家只需要管走位和构筑三选一。 吸血鬼幸存者 vampire survivors survivors-like bullet-heaven mobile-action">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/auto-fire-movement-focus.webp" alt="《吸血鬼幸存者》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L0</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">操作简化</span>
+    <span class="v-tile__name">自动攻击与走位</span>
+    <span class="v-tile__game">《吸血鬼幸存者》</span>
+  </span>
+</a><a class="v-tile ln-L0" href="../combo-decay-meter/" data-b-layer="L0" data-search="连击衰减与评分 combo decay &amp; style rank meter 打击感 l0 核心动词与手感 连击分数会随时间往下掉，重复同一招加分很少，玩家得不停换招、保持进攻。 完美音浪 hi-fi rush character-action arcade rhythm roguelike">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/combo-decay-meter.webp" alt="《完美音浪》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L0</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">打击感</span>
+    <span class="v-tile__name">连击衰减与评分</span>
+    <span class="v-tile__game">《完美音浪》</span>
+  </span>
+</a></div>
+    </section><section class="v-layer-sec ln-L1" id="b-L1" data-b-section="L1">
+      <header class="v-layer-sec__head">
+        <span class="v-layer-sec__code">L1</span>
+        <div class="v-layer-sec__copy">
+          <h2>技能原子与微循环</h2>
+          <p><span class="v-layer-sec__en">Skill atoms &amp; micro-loops</span> · 玩家在 3 到 30 秒里反复做的那件事是什么？</p>
+        </div>
+        <span class="v-layer-sec__n">11 帧</span>
+      </header>
+      <div class="v-grid"><a class="v-tile ln-L1" href="../posture-gauge/" data-b-layer="L1" data-search="架势条与处决 posture / stagger break dual-track health 战斗循环 l1 技能原子与微循环 持续压制会累积敌人的架势，打满就能处决，不用把高血量的 boss 一点点磨死。 师父 sifu action souls-like jrpg fighting">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/posture-gauge.webp" alt="《师父》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L1</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">战斗循环</span>
+    <span class="v-tile__name">架势条与处决</span>
+    <span class="v-tile__game">《师父》</span>
+  </span>
+</a><a class="v-tile ln-L1" href="../push-forward-sustain/" data-b-layer="L1" data-search="处决回血 push-forward combat sustain (glory kill loop) 战斗循环 l1 技能原子与微循环 残血时回血要靠近敌人处决，越缺血越得往前冲，躲起来回不了血。 毁灭战士：永恒 doom eternal fps action roguelike">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/push-forward-sustain.webp" alt="《毁灭战士：永恒》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L1</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">战斗循环</span>
+    <span class="v-tile__name">处决回血</span>
+    <span class="v-tile__game">《毁灭战士：永恒》</span>
+  </span>
+</a><a class="v-tile ln-L1" href="../rally-regain/" data-b-layer="L1" data-search="受击后反击回血 rally / regain counter-attack window 战斗循环 l1 技能原子与微循环 让玩家挨打后不急着后退喝药，而是马上反击，把刚掉的血抢回来。 匹诺曹的谎言 lies of p souls-like action fighting">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/rally-regain.webp" alt="《匹诺曹的谎言》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L1</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">战斗循环</span>
+    <span class="v-tile__name">受击后反击回血</span>
+    <span class="v-tile__game">《匹诺曹的谎言》</span>
+  </span>
+</a><a class="v-tile ln-L1" href="../passive-regen/" data-b-layer="L1" data-search="脱战自动回血 passive out-of-combat regeneration 战斗循环 l1 技能原子与微循环 一段时间没受伤就自动回血，不用满地图找血包，每场战斗都能以满状态开始。 使命召唤 call of duty shooter open-world moba mmo">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/passive-regen.webp" alt="《使命召唤》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L1</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">战斗循环</span>
+    <span class="v-tile__name">脱战自动回血</span>
+    <span class="v-tile__game">《使命召唤》</span>
+  </span>
+</a><a class="v-tile ln-L1" href="../chemistry-state-engine/" data-b-layer="L1" data-search="元素与材质反应 systemic chemistry &amp; material state engine 系统交互 l1 技能原子与微循环 材质和元素之间按统一的规则互相反应，解法由玩家组合出来，不是脚本写死的。 神界：原罪 2 divinity: original sin 2 immersive-sim open-world sandbox roguelike">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/chemistry-state-engine.webp" alt="《神界：原罪 2》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L1</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">系统交互</span>
+    <span class="v-tile__name">元素与材质反应</span>
+    <span class="v-tile__game">《神界：原罪 2》</span>
+  </span>
+</a><a class="v-tile ln-L1" href="../part-break-stagger/" data-b-layer="L1" data-search="部位破坏 targeted part-break &amp; functional crippling 系统交互 l1 技能原子与微循环 boss 的部位可以单独打坏，打坏以后它的招式会变弱，不再只是一根大血条。 怪物猎人：荒野 monster hunter wilds monster-hunter action-rpg tactical mech">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/part-break-stagger.webp" alt="《怪物猎人：荒野》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L1</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">系统交互</span>
+    <span class="v-tile__name">部位破坏</span>
+    <span class="v-tile__game">《怪物猎人：荒野》</span>
+  </span>
+</a><a class="v-tile ln-L1" href="../elemental-gauge-reaction/" data-b-layer="L1" data-search="元素附着与反应 elemental gauge theory &amp; reaction triggers 系统交互 l1 技能原子与微循环 先手给敌人挂元素，后手用另一种元素触发反应，队伍因此需要搭配。 鸣潮 wuthering waves action-rpg gacha-rpg strategy roguelike">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/elemental-gauge-reaction.webp" alt="《鸣潮》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L1</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">系统交互</span>
+    <span class="v-tile__name">元素附着与反应</span>
+    <span class="v-tile__game">《鸣潮》</span>
+  </span>
+</a><a class="v-tile ln-L1" href="../anti-heal-attrition/" data-b-layer="L1" data-search="治疗衰减与禁疗 anti-heal / healing dampening pressure 战斗循环 l1 技能原子与微循环 给治疗设上限或衰减，避免回血比伤害还快、谁都打不死谁。 守望先锋 2 overwatch 2 moba hero-shooter arena-pvp mmo-pvp">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/anti-heal-attrition.webp" alt="《守望先锋 2》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L1</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">战斗循环</span>
+    <span class="v-tile__name">治疗衰减与禁疗</span>
+    <span class="v-tile__game">《守望先锋 2》</span>
+  </span>
+</a><a class="v-tile ln-L1" href="../turn-based-phase-split/" data-b-layer="L1" data-search="回合制与行动顺序 turn-based phase split &amp; initiative timeline 决策结构 l1 技能原子与微循环 回合制下去掉了反应速度这个变量，玩家可以慢慢想。 博德之门 3 baldur&#39;s gate 3 tactics deckbuilder jrpg 4x-strategy">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/turn-based-phase-split.webp" alt="《博德之门 3》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L1</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">决策结构</span>
+    <span class="v-tile__name">回合制与行动顺序</span>
+    <span class="v-tile__game">《博德之门 3》</span>
+  </span>
+</a><a class="v-tile ln-L1" href="../rule-as-object-logic/" data-b-layer="L1" data-search="规则可改写 rules-as-objects meta-logic manipulation 决策结构 l1 技能原子与微循环 规则本身是关卡里的方块，玩家推动方块就能改写规则。 baba is you baba is you puzzle experimental roguelike-puzzle">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/rule-as-object-logic.webp" alt="《Baba Is You》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L1</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">决策结构</span>
+    <span class="v-tile__name">规则可改写</span>
+    <span class="v-tile__game">《Baba Is You》</span>
+  </span>
+</a><a class="v-tile ln-L1" href="../cognitive-rule-escalation/" data-b-layer="L1" data-search="规则逐日叠加 cognitive rule escalation &amp; bureaucratic tension 决策结构 l1 技能原子与微循环 规则一天比一天多，时间又紧，查证件本身变成了游戏的压力来源。 contraband police contraband police simulation puzzle narrative time-management">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/cognitive-rule-escalation.webp" alt="《Contraband Police》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L1</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">决策结构</span>
+    <span class="v-tile__name">规则逐日叠加</span>
+    <span class="v-tile__game">《Contraband Police》</span>
+  </span>
+</a></div>
+    </section><section class="v-layer-sec ln-L2" id="b-L2" data-b-section="L2">
+      <header class="v-layer-sec__head">
+        <span class="v-layer-sec__code">L2</span>
+        <div class="v-layer-sec__copy">
+          <h2>资源与成长经济</h2>
+          <p><span class="v-layer-sec__en">Resources &amp; progression</span> · 什么东西在产生、沉淀、被消耗？</p>
+        </div>
+        <span class="v-layer-sec__n">11 帧</span>
+      </header>
+      <div class="v-grid"><a class="v-tile ln-L2" href="../deckbuilding-cycle/" data-b-layer="L2" data-search="牌库构筑 deckbuilding &amp; thinning loop 构筑 l2 资源与成长经济 玩家改的是自己的牌库，删掉一张废牌有时比拿到强牌更有用。 杀戮尖塔 slay the spire roguelike-deckbuilder boardgame strategy">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/deckbuilding-cycle.webp" alt="《杀戮尖塔》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L2</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">构筑</span>
+    <span class="v-tile__name">牌库构筑</span>
+    <span class="v-tile__game">《杀戮尖塔》</span>
+  </span>
+</a><a class="v-tile ln-L2" href="../exponential-multiplier-scaling/" data-b-layer="L2" data-search="乘区叠乘 multiplicative scaling &amp; build synergy explosion 构筑 l2 资源与成长经济 把“+5 攻击力”这种线性成长，换成“加法 × 倍率 × 独立乘区 × 再次触发”的叠乘成长，后期能高出几个数量级。 无主之地 3 borderlands 3 roguelike arpg deckbuilder idle">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/exponential-multiplier-scaling.webp" alt="《无主之地 3》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L2</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">构筑</span>
+    <span class="v-tile__name">乘区叠乘</span>
+    <span class="v-tile__game">《无主之地 3》</span>
+  </span>
+</a><a class="v-tile ln-L2" href="../socket-combinatorics/" data-b-layer="L2" data-search="技能组合 socketed skill-modifier combinatorics 构筑 l2 资源与成长经济 几个主动技能配上若干修饰项就能组合出大量技能，不用手写几百个换皮技能。 noita noita arpg roguelike sandbox">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/socket-combinatorics.webp" alt="《Noita》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L2</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">构筑</span>
+    <span class="v-tile__name">技能组合</span>
+    <span class="v-tile__game">《Noita》</span>
+  </span>
+</a><a class="v-tile ln-L2" href="../elixir-positive-trade/" data-b-layer="L2" data-search="费用交换 real-time elixir tempo &amp; positive trade 即时经济 l2 资源与成长经济 把卡牌的法力值搬进实时对战：费用满了会溢出，用 3 费解掉 5 费就赚了差价，一局大约 3 分钟。 marvel snap marvel snap real-time-strategy card-battler moba">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/elixir-positive-trade.webp" alt="《Marvel Snap》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L2</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">即时经济</span>
+    <span class="v-tile__name">费用交换</span>
+    <span class="v-tile__game">《Marvel Snap》</span>
+  </span>
+</a><a class="v-tile ln-L2" href="../interest-compound-economy/" data-b-layer="L2" data-search="利息与连胜 interest compounding &amp; streak economy 局内经济 l2 资源与成长经济 存钱有利息，花钱能保血量，玩家每回合都要在两者之间选。 小丑牌 balatro auto-battler strategy roguelike 4x">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/interest-compound-economy.webp" alt="《小丑牌》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L2</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">局内经济</span>
+    <span class="v-tile__name">利息与连胜</span>
+    <span class="v-tile__game">《小丑牌》</span>
+  </span>
+</a><a class="v-tile ln-L2" href="../automation-belt-throughput/" data-b-layer="L2" data-search="传送带产能 logistics throughput &amp; backpressure automation 生产系统 l2 资源与成长经济 解决一个产能瓶颈，下游就会冒出下一个，玩家一直有东西可优化。 异星工厂 factorio factory-builder simulation strategy">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/automation-belt-throughput.webp" alt="《异星工厂》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L2</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">生产系统</span>
+    <span class="v-tile__name">传送带产能</span>
+    <span class="v-tile__game">《异星工厂》</span>
+  </span>
+</a><a class="v-tile ln-L2" href="../hard-resource-sink/" data-b-layer="L2" data-search="资源回收 irreversible hard resource sink 经济平衡 l2 资源与成长经济 持续产出的游戏里货币会贬值，需要真正销毁资源的渠道来维持价格。 星际战甲 warframe mmo extraction arpg live-ops">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/hard-resource-sink.webp" alt="《星际战甲》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L2</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">经济平衡</span>
+    <span class="v-tile__name">资源回收</span>
+    <span class="v-tile__game">《星际战甲》</span>
+  </span>
+</a><a class="v-tile ln-L2" href="../durability-attrition/" data-b-layer="L2" data-search="装备耐久 equipment durability &amp; breakage cycling 经济平衡 l2 资源与成长经济 武器会坏，玩家得不断换武器，战利品一直有用。 巫师 3：狂猎 the witcher 3: wild hunt survival open-world action-adventure tactical">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/durability-attrition.webp" alt="《巫师 3：狂猎》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L2</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">经济平衡</span>
+    <span class="v-tile__name">装备耐久</span>
+    <span class="v-tile__game">《巫师 3：狂猎》</span>
+  </span>
+</a><a class="v-tile ln-L2" href="../deterministic-crafting-converter/" data-b-layer="L2" data-search="保底合成 deterministic crafting &amp; bad-luck converter 经济平衡 l2 资源与成长经济 重复的废掉落可以拆成材料，攒够就能直接合成想要的装备，给随机掉落兜底。 军团要塞 2 team fortress 2 arpg survival card-game monster-hunter">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/deterministic-crafting-converter.webp" alt="《军团要塞 2》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L2</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">经济平衡</span>
+    <span class="v-tile__name">保底合成</span>
+    <span class="v-tile__game">《军团要塞 2》</span>
+  </span>
+</a><a class="v-tile ln-L2" href="../soft-pity-curve/" data-b-layer="L2" data-search="软保底 soft-pity &amp; hard-pity escalation curve 随机 l2 资源与成长经济 砍掉独立随机的长尾，避免有人几百抽都不出；中段开始加速，让人更早出货。 幻塔 tower of fantasy gacha-rpg live-ops arpg-loot">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/soft-pity-curve.webp" alt="《幻塔》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L2</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">随机</span>
+    <span class="v-tile__name">软保底</span>
+    <span class="v-tile__game">《幻塔》</span>
+  </span>
+</a><a class="v-tile ln-L2" href="../free-market-auction/" data-b-layer="L2" data-search="玩家交易行 global free-market auction house 经济平衡 l2 资源与成长经济 玩家之间可以自由挂单交易，挖矿、做装备、倒卖各成一职。 阿尔比恩 online albion online mmo arpg sandbox extraction">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/free-market-auction.webp" alt="《阿尔比恩 Online》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L2</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">经济平衡</span>
+    <span class="v-tile__name">玩家交易行</span>
+    <span class="v-tile__game">《阿尔比恩 Online》</span>
+  </span>
+</a></div>
+    </section><section class="v-layer-sec ln-L3" id="b-L3" data-b-section="L3">
+      <header class="v-layer-sec__head">
+        <span class="v-layer-sec__code">L3</span>
+        <div class="v-layer-sec__copy">
+          <h2>信息与不确定性</h2>
+          <p><span class="v-layer-sec__en">Information &amp; uncertainty</span> · 玩家做决定时知道什么，不知道什么？</p>
+        </div>
+        <span class="v-layer-sec__n">11 帧</span>
+      </header>
+      <div class="v-grid"><a class="v-tile ln-L3" href="../input-rng-draw/" data-b-layer="L3" data-search="决策前随机 input randomness (pre-decision entropy) 随机 l3 信息与不确定性 随机发生在做决定之前（抽牌、生成地图），给玩家出新题，而不是拆玩家的计划。 以撒的结合：重生 the binding of isaac: rebirth deckbuilder roguelike tactics boardgame">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/input-rng-draw.webp" alt="《以撒的结合：重生》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L3</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">随机</span>
+    <span class="v-tile__name">决策前随机</span>
+    <span class="v-tile__game">《以撒的结合：重生》</span>
+  </span>
+</a><a class="v-tile ln-L3" href="../output-rng-crit/" data-b-layer="L3" data-search="决策后随机 output randomness (post-decision roll) 随机 l3 信息与不确定性 随机发生在做决定之后（命中、暴击），同一套操作可能出不同的结果。 xcom 2 xcom 2 tactics rpg moba tabletop">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/output-rng-crit.webp" alt="《XCOM 2》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L3</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">随机</span>
+    <span class="v-tile__name">决策后随机</span>
+    <span class="v-tile__game">《XCOM 2》</span>
+  </span>
+</a><a class="v-tile ln-L3" href="../visible-enemy-intent/" data-b-layer="L3" data-search="敌人意图公开 visible enemy intent telegraphing 信息透明 l3 信息与不确定性 敌人下一回合要做什么、打多少伤害都提前公开，玩家可以算。 陷阵之志 into the breach deckbuilder tactics turn-based-rpg">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/visible-enemy-intent.webp" alt="《陷阵之志》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L3</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">信息透明</span>
+    <span class="v-tile__name">敌人意图公开</span>
+    <span class="v-tile__game">《陷阵之志》</span>
+  </span>
+</a><a class="v-tile ln-L3" href="../deterministic-preview/" data-b-layer="L3" data-search="结果预览 deterministic outcome preview 信息透明 l3 信息与不确定性 按确认之前就把结果画出来，包括连锁和误伤，玩家不用猜规则。 战术破门巫师 tactical breach wizards tactics puzzle strategy">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/deterministic-preview.webp" alt="《战术破门巫师》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L3</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">信息透明</span>
+    <span class="v-tile__name">结果预览</span>
+    <span class="v-tile__game">《战术破门巫师》</span>
+  </span>
+</a><a class="v-tile ln-L3" href="../pseudo-random-prd/" data-b-layer="L3" data-search="伪随机分布 pseudo-random distribution (prd) 随机 l3 信息与不确定性 触发过的概率会重置，一直没触发则更容易触发，减少连续暴击或连续不出。 dota 2 dota 2 moba arpg strategy fighting">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/pseudo-random-prd.webp" alt="《Dota 2》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L3</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">随机</span>
+    <span class="v-tile__name">伪随机分布</span>
+    <span class="v-tile__game">《Dota 2》</span>
+  </span>
+</a><a class="v-tile ln-L3" href="../fog-of-war-vision/" data-b-layer="L3" data-search="战争迷雾 fog of war &amp; vision control economy 信息 l3 信息与不确定性 看不见的地方需要花资源去侦察，信息本身成了可以争夺的东西。 文明 6 civilization vi rts moba 4x stealth extraction">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/fog-of-war-vision.webp" alt="《文明 6》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L3</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">信息</span>
+    <span class="v-tile__name">战争迷雾</span>
+    <span class="v-tile__game">《文明 6》</span>
+  </span>
+</a><a class="v-tile ln-L3" href="../loot-tier-gacha/" data-b-layer="L3" data-search="掉落分级 tiered loot table &amp; variable-ratio reward 随机 l3 信息与不确定性 掉落按稀有度分级、各有一定概率，玩家为了稀有掉落反复去刷。 命运 2 destiny 2 arpg looter-shooter mmo gacha">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/loot-tier-gacha.webp" alt="《命运 2》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L3</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">随机</span>
+    <span class="v-tile__name">掉落分级</span>
+    <span class="v-tile__game">《命运 2》</span>
+  </span>
+</a><a class="v-tile ln-L3" href="../shared-pool-draft/" data-b-layer="L3" data-search="共享卡池 shared-pool drafting &amp; self-balancing meta 博弈 l3 信息与不确定性 所有玩家从同一个卡池里抽卡，抢同一个套路的人越多，每个人抽到的概率越低。 超级自动宠物 super auto pets auto-battler draft-card boardgame">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/shared-pool-draft.webp" alt="《超级自动宠物》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L3</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">博弈</span>
+    <span class="v-tile__name">共享卡池</span>
+    <span class="v-tile__game">《超级自动宠物》</span>
+  </span>
+</a><a class="v-tile ln-L3" href="../stress-affliction-spiral/" data-b-layer="L3" data-search="压力与崩溃 sanity / stress &amp; affliction spiral 随机 l3 信息与不确定性 角色除了血量还有一条压力值，压力满了会出问题，恐惧也会成为战术的一部分。 暗黑地牢 darkest dungeon dark-rpg horror survival roguelike">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/stress-affliction-spiral.webp" alt="《暗黑地牢》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L3</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">随机</span>
+    <span class="v-tile__name">压力与崩溃</span>
+    <span class="v-tile__game">《暗黑地牢》</span>
+  </span>
+</a><a class="v-tile ln-L3" href="../knowledge-gate-metroidbrainia/" data-b-layer="L3" data-search="知识门控 knowledge-gated progression (metroidbrainia) 信息 l3 信息与不确定性 没有数值升级，一开始就有通关所需的全部能力，挡住玩家的只是自己还没想通。 星际拓荒 outer wilds mystery puzzle-adventure time-loop metroidbrainia">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/knowledge-gate-metroidbrainia.webp" alt="《星际拓荒》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L3</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">信息</span>
+    <span class="v-tile__name">知识门控</span>
+    <span class="v-tile__game">《星际拓荒》</span>
+  </span>
+</a><a class="v-tile ln-L3" href="../asymmetric-social-deduction/" data-b-layer="L3" data-search="隐藏身份推理 asymmetric hidden-role social deduction 信息 l3 信息与不确定性 少数人知道身份，多数人靠观察、对质和投票来找出他们。 among us among us social-deduction party asymmetric-pvp">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/asymmetric-social-deduction.webp" alt="《Among Us》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L3</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">信息</span>
+    <span class="v-tile__name">隐藏身份推理</span>
+    <span class="v-tile__game">《Among Us》</span>
+  </span>
+</a></div>
+    </section><section class="v-layer-sec ln-L4" id="b-L4" data-b-section="L4">
+      <header class="v-layer-sec__head">
+        <span class="v-layer-sec__code">L4</span>
+        <div class="v-layer-sec__copy">
+          <h2>空间与节奏</h2>
+          <p><span class="v-layer-sec__en">Space &amp; pacing</span> · 玩家往哪里走，什么时候紧、什么时候松？</p>
+        </div>
+        <span class="v-layer-sec__n">10 帧</span>
+      </header>
+      <div class="v-grid"><a class="v-tile ln-L4" href="../ability-gate-metroidvania/" data-b-layer="L4" data-search="能力门控与捷径 ability-gated metroidvania topology 关卡结构 l4 空间与节奏 新能力同时是钥匙：先让玩家看见去不了的地方，拿到能力后再回来。 空洞骑士 hollow knight metroidvania action-adventure souls-like">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/ability-gate-metroidvania.webp" alt="《空洞骑士》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L4</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">关卡结构</span>
+    <span class="v-tile__name">能力门控与捷径</span>
+    <span class="v-tile__game">《空洞骑士》</span>
+  </span>
+</a><a class="v-tile ln-L4" href="../kishotenketsu-level-arc/" data-b-layer="L4" data-search="起承转合的关卡节奏 kishōtenketsu 4-beat level grammar 教学与节奏 l4 空间与节奏 不弹文字教程，在几分钟的一关里按“安全引入、组合、反转、收尾”的顺序教会玩家。 传送门 2 portal 2 platformer puzzle action-adventure">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/kishotenketsu-level-arc.webp" alt="《传送门 2》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L4</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">教学与节奏</span>
+    <span class="v-tile__name">起承转合的关卡节奏</span>
+    <span class="v-tile__game">《传送门 2》</span>
+  </span>
+</a><a class="v-tile ln-L4" href="../shrinking-zone/" data-b-layer="L4" data-search="缩圈 shrinking safe-zone spatial convergence 节奏控制 l4 空间与节奏 可活动范围不断缩小，分散的玩家被逼到一起，对局一定会打起来。 绝地求生 pubg: battlegrounds battle-royale extraction arena-pvp">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/shrinking-zone.webp" alt="《绝地求生》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L4</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">节奏控制</span>
+    <span class="v-tile__name">缩圈</span>
+    <span class="v-tile__game">《绝地求生》</span>
+  </span>
+</a><a class="v-tile ln-L4" href="../oxygen-depth-tether/" data-b-layer="L4" data-search="氧气与深度 oxygen / fuel depth tether tension 节奏控制 l4 空间与节奏 用一个只减不增的计时器，把“再往深处探一点拿宝藏”和“马上回头保命”绑在一起。 深海迷航 subnautica survival exploration roguelike horror">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/oxygen-depth-tether.webp" alt="《深海迷航》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L4</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">节奏控制</span>
+    <span class="v-tile__name">氧气与深度</span>
+    <span class="v-tile__game">《深海迷航》</span>
+  </span>
+</a><a class="v-tile ln-L4" href="../attrition-checkpoint/" data-b-layer="L4" data-search="检查点与敌人复活 bonfire attrition &amp; world-reset tradeoff 节奏控制 l4 空间与节奏 在检查点休息会回满状态，但敌人也会全部复活，玩家要决定走多远再休息。 星球大战 绝地：陨落的武士团 star wars jedi: fallen order souls-like metroidvania dungeon-crawler">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/attrition-checkpoint.webp" alt="《星球大战 绝地：陨落的武士团》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L4</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">节奏控制</span>
+    <span class="v-tile__name">检查点与敌人复活</span>
+    <span class="v-tile__game">《星球大战 绝地：陨落的武士团》</span>
+  </span>
+</a><a class="v-tile ln-L4" href="../ai-director-pacing/" data-b-layer="L4" data-search="节奏导演 ai director procedural tension-release pacing 节奏控制 l4 空间与节奏 系统根据玩家的状态调整刷怪和补给，交替安排紧张和喘息。 求生之路 2 left 4 dead 2 co-op-shooter horror survival roguelike">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/ai-director-pacing.webp" alt="《求生之路 2》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L4</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">节奏控制</span>
+    <span class="v-tile__name">节奏导演</span>
+    <span class="v-tile__game">《求生之路 2》</span>
+  </span>
+</a><a class="v-tile ln-L4" href="../sandbox-emergent-affordance/" data-b-layer="L4" data-search="沙盒物理 emergent sandbox affordance &amp; toybox 关卡结构 l4 空间与节奏 环境里的东西都遵循同一套物理规则，玩家可以自己拼出工具和玩法。 拆迁 teardown sandbox immersive-sim survival-craft">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/sandbox-emergent-affordance.webp" alt="《拆迁》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L4</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">关卡结构</span>
+    <span class="v-tile__name">沙盒物理</span>
+    <span class="v-tile__game">《拆迁》</span>
+  </span>
+</a><a class="v-tile ln-L4" href="../objective-zone-control/" data-b-layer="L4" data-search="据点争夺 objective zone control &amp; spatial focal points 多人目标 l4 空间与节奏 胜负看据点或推进目标，不看击杀数，队伍因此要围绕地点组织。 漫威争锋 marvel rivals hero-shooter moba tactical-fps rts">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/objective-zone-control.webp" alt="《漫威争锋》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L4</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">多人目标</span>
+    <span class="v-tile__name">据点争夺</span>
+    <span class="v-tile__game">《漫威争锋》</span>
+  </span>
+</a><a class="v-tile ln-L4" href="../corpse-run-tension/" data-b-layer="L4" data-search="死亡掉落与跑尸 corpse-run stakes &amp; double-or-nothing tension 死亡惩罚 l4 空间与节奏 死后掉落的东西留在原地，跑回去可以捡回，再死一次就没了。 英灵神殿 valheim souls-like metroidvania survival">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/corpse-run-tension.webp" alt="《英灵神殿》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L4</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">死亡惩罚</span>
+    <span class="v-tile__name">死亡掉落与跑尸</span>
+    <span class="v-tile__game">《英灵神殿》</span>
+  </span>
+</a><a class="v-tile ln-L4" href="../extraction-wipe/" data-b-layer="L4" data-search="搜打撤 extraction risk-curve &amp; full-loot wipe 死亡惩罚 l4 空间与节奏 带出去才算你的，死了就全没，所以每一秒搜刮都有代价；在同一张有其他玩家的地图上，背叛、停火和见好就收会自己冒出来。 arc raiders arc raiders extraction-shooter pvpve dungeon-extraction">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/extraction-wipe.webp" alt="《ARC Raiders》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L4</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">死亡惩罚</span>
+    <span class="v-tile__name">搜打撤</span>
+    <span class="v-tile__game">《ARC Raiders》</span>
+  </span>
+</a></div>
+    </section><section class="v-layer-sec ln-L5" id="b-L5" data-b-section="L5">
+      <header class="v-layer-sec__head">
+        <span class="v-layer-sec__code">L5</span>
+        <div class="v-layer-sec__copy">
+          <h2>长线、对抗与生态</h2>
+          <p><span class="v-layer-sec__en">Meta, competition &amp; ecosystem</span> · 一局结束之后，还剩下什么？</p>
+        </div>
+        <span class="v-layer-sec__n">10 帧</span>
+      </header>
+      <div class="v-grid"><a class="v-tile ln-L5" href="../permadeath-run/" data-b-layer="L5" data-search="永久死亡 permadeath single-run reset 单局结构 l5 长线、对抗与生态 死了就重开，这一局的一切都清零，所以单局里可以给很大胆的构筑。 死亡回归 returnal roguelike action-roguelite deckbuilder">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/permadeath-run.webp" alt="《死亡回归》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L5</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">单局结构</span>
+    <span class="v-tile__name">永久死亡</span>
+    <span class="v-tile__game">《死亡回归》</span>
+  </span>
+</a><a class="v-tile ln-L5" href="../meta-progression-unlock/" data-b-layer="L5" data-search="局外成长 roguelite meta-progression &amp; narrative return 单局结构 l5 长线、对抗与生态 单局结束后带回局外资源，用来解锁新内容，输了也有进展。 哈迪斯 hades roguelite survivors-like action live-ops">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/meta-progression-unlock.webp" alt="《哈迪斯》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L5</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">单局结构</span>
+    <span class="v-tile__name">局外成长</span>
+    <span class="v-tile__game">《哈迪斯》</span>
+  </span>
+</a><a class="v-tile ln-L5" href="../meta-insurance-floor/" data-b-layer="L5" data-search="保险与保底装备 risk insurance &amp; bankruptcy floor 单局结构 l5 长线、对抗与生态 在高惩罚的全损游戏里留一层保底，既保住赌注的分量，也不至于让人一夜破产直接卸载。 星战前夜 eve online extraction mmo-fullloot survival card-draft">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/meta-insurance-floor.webp" alt="《星战前夜》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L5</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">单局结构</span>
+    <span class="v-tile__name">保险与保底装备</span>
+    <span class="v-tile__game">《星战前夜》</span>
+  </span>
+</a><a class="v-tile ln-L5" href="../seasonal-ladder-reset/" data-b-layer="L5" data-search="赛季重置 seasonal ladder reset &amp; fresh economy cycle 单局结构 l5 长线、对抗与生态 每隔几个月开一个新赛季，进度和经济重新开始，新老玩家站上同一条起跑线。 流放之路 path of exile arpg extraction survival competitive">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/seasonal-ladder-reset.webp" alt="《流放之路》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L5</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">单局结构</span>
+    <span class="v-tile__name">赛季重置</span>
+    <span class="v-tile__game">《流放之路》</span>
+  </span>
+</a><a class="v-tile ln-L5" href="../pvp-zero-sum-duel/" data-b-layer="L5" data-search="对称竞技 zero-sum competitive duel &amp; rps yomi layers 对抗平衡 l5 长线、对抗与生态 用“攻击克投技、投技克防御、防御克攻击”的循环克制和读心博弈，让人类对手成为练不完的对手。 街头霸王 6 street fighter 6 fighting rts moba tactical-fps card-duel">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/pvp-zero-sum-duel.webp" alt="《街头霸王 6》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L5</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">对抗平衡</span>
+    <span class="v-tile__name">对称竞技</span>
+    <span class="v-tile__game">《街头霸王 6》</span>
+  </span>
+</a><a class="v-tile ln-L5" href="../kill-snowball-bounty/" data-b-layer="L5" data-search="击杀滚雪球 kill-snowball &amp; tempo lead amplification 对抗平衡 l5 长线、对抗与生态 让前期打出的优势变成实打实的装备和等级领先，胜方滚起来，对局也因此能结束。 deadlock deadlock moba fps-economy battle-royale">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/kill-snowball-bounty.webp" alt="《Deadlock》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L5</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">对抗平衡</span>
+    <span class="v-tile__name">击杀滚雪球</span>
+    <span class="v-tile__game">《Deadlock》</span>
+  </span>
+</a><a class="v-tile ln-L5" href="../bounty-shutdown-sink/" data-b-layer="L5" data-search="终结悬赏 shutdown bounty &amp; risk-transfer valve 对抗平衡 l5 长线、对抗与生态 领跑者的装备照拿，但头上挂一笔赏金：劣势方只要协力击杀他一次，就能追回不少经济。 神之浩劫 2 smite 2 moba extraction battle-royale fps">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/bounty-shutdown-sink.webp" alt="《神之浩劫 2》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L5</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">对抗平衡</span>
+    <span class="v-tile__name">终结悬赏</span>
+    <span class="v-tile__game">《神之浩劫 2》</span>
+  </span>
+</a><a class="v-tile ln-L5" href="../rubber-banding-comeback/" data-b-layer="L5" data-search="追赶机制 negative-feedback rubber-banding comeback 对抗平衡 l5 长线、对抗与生态 落后的玩家获得一些帮助，大部分人在大部分时间里都还有机会赢。 迪士尼无限飞车 disney speedstorm party-racing auto-battler sports moba">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/rubber-banding-comeback.webp" alt="《迪士尼无限飞车》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L5</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">对抗平衡</span>
+    <span class="v-tile__name">追赶机制</span>
+    <span class="v-tile__game">《迪士尼无限飞车》</span>
+  </span>
+</a><a class="v-tile ln-L5" href="../role-trinity-synergy/" data-b-layer="L5" data-search="职业分工 tank-dps-support role trinity 多人协作 l5 长线、对抗与生态 坦克、输出、治疗各缺一块，谁也替不了谁，组队因此有意义。 最终幻想 14 final fantasy xiv online mmo-raid hero-shooter moba co-op-rpg">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/role-trinity-synergy.webp" alt="《最终幻想 14》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L5</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">多人协作</span>
+    <span class="v-tile__name">职业分工</span>
+    <span class="v-tile__game">《最终幻想 14》</span>
+  </span>
+</a><a class="v-tile ln-L5" href="../nemesis-procedural-rivalry/" data-b-layer="L5" data-search="宿敌系统 nemesis procedural rivalry &amp; memory graph 个人叙事 l5 长线、对抗与生态 打败过你的敌人会被记住，他可能升职、变强，下次再回来找你。 中土世界：战争之影 middle-earth: shadow of war open-world action roguelike strategy">
+  <span class="v-tile__media">
+    <img src="../../assets/img/lexicon/nemesis-procedural-rivalry.webp" alt="《中土世界：战争之影》官方主视觉" loading="lazy" decoding="async" draggable="false">
+    <span class="v-tile__code">L5</span>
+  </span>
+  <span class="v-tile__body">
+    <span class="v-tile__cat">个人叙事</span>
+    <span class="v-tile__name">宿敌系统</span>
+    <span class="v-tile__game">《中土世界：战争之影》</span>
+  </span>
+</a></div>
+    </section>
+    <div class="v-empty" id="b-empty" hidden>
+      <p class="v-empty__title">没有找到匹配的画面</p>
+      <p class="v-empty__sub" id="b-empty-sub">换个说法，或者清除筛选后再看。</p>
+      <button class="v-btn v-btn--ghost" type="button" id="b-reset">清除筛选</button>
+    </div>
+  </div>
+  <section class="v-credits" id="credits" aria-labelledby="v-credits-title">
+    <div class="v-wrap">
+      <p class="v-eyebrow">画面来源 · IMAGE CREDITS</p>
+      <h2 class="v-credits__title" id="v-credits-title">64 款游戏的官方画面</h2>
+      <p class="v-credits__note">每张画面均来自对应游戏的 Steam 官方商店素材（商店主视觉或胶囊图），版权归各游戏发行商所有，这里仅用于玩法机制的说明与评论引用。点击游戏名可前往 Steam 商店。</p>
+      <ul class="v-credits__list">
+        <li><a href="https://store.steampowered.com/app/814380/" target="_blank" rel="noopener noreferrer">《只狼：影逝二度》</a><span>L0</span></li><li><a href="https://store.steampowered.com/app/460790/" target="_blank" rel="noopener noreferrer">《猎天使魔女》</a><span>L0</span></li><li><a href="https://store.steampowered.com/app/601150/" target="_blank" rel="noopener noreferrer">《鬼泣 5》</a><span>L0</span></li><li><a href="https://store.steampowered.com/app/582010/" target="_blank" rel="noopener noreferrer">《怪物猎人：世界》</a><span>L0</span></li><li><a href="https://store.steampowered.com/app/504230/" target="_blank" rel="noopener noreferrer">《蔚蓝》</a><span>L0</span></li><li><a href="https://store.steampowered.com/app/1245620/" target="_blank" rel="noopener noreferrer">《艾尔登法环》</a><span>L0</span></li><li><a href="https://store.steampowered.com/app/374320/" target="_blank" rel="noopener noreferrer">《黑暗之魂 3》</a><span>L0</span></li><li><a href="https://store.steampowered.com/app/1237970/" target="_blank" rel="noopener noreferrer">《泰坦天降 2》</a><span>L0</span></li><li><a href="https://store.steampowered.com/app/322500/" target="_blank" rel="noopener noreferrer">《SUPERHOT》</a><span>L0</span></li><li><a href="https://store.steampowered.com/app/1794680/" target="_blank" rel="noopener noreferrer">《吸血鬼幸存者》</a><span>L0</span></li><li><a href="https://store.steampowered.com/app/1817230/" target="_blank" rel="noopener noreferrer">《完美音浪》</a><span>L0</span></li><li><a href="https://store.steampowered.com/app/2138710/" target="_blank" rel="noopener noreferrer">《师父》</a><span>L1</span></li><li><a href="https://store.steampowered.com/app/782330/" target="_blank" rel="noopener noreferrer">《毁灭战士：永恒》</a><span>L1</span></li><li><a href="https://store.steampowered.com/app/1627720/" target="_blank" rel="noopener noreferrer">《匹诺曹的谎言》</a><span>L1</span></li><li><a href="https://store.steampowered.com/app/1938090/" target="_blank" rel="noopener noreferrer">《使命召唤》</a><span>L1</span></li><li><a href="https://store.steampowered.com/app/435150/" target="_blank" rel="noopener noreferrer">《神界：原罪 2》</a><span>L1</span></li><li><a href="https://store.steampowered.com/app/2246340/" target="_blank" rel="noopener noreferrer">《怪物猎人：荒野》</a><span>L1</span></li><li><a href="https://store.steampowered.com/app/3513350/" target="_blank" rel="noopener noreferrer">《鸣潮》</a><span>L1</span></li><li><a href="https://store.steampowered.com/app/2357570/" target="_blank" rel="noopener noreferrer">《守望先锋 2》</a><span>L1</span></li><li><a href="https://store.steampowered.com/app/1086940/" target="_blank" rel="noopener noreferrer">《博德之门 3》</a><span>L1</span></li><li><a href="https://store.steampowered.com/app/736260/" target="_blank" rel="noopener noreferrer">《Baba Is You》</a><span>L1</span></li><li><a href="https://store.steampowered.com/app/756800/" target="_blank" rel="noopener noreferrer">《Contraband Police》</a><span>L1</span></li><li><a href="https://store.steampowered.com/app/646570/" target="_blank" rel="noopener noreferrer">《杀戮尖塔》</a><span>L2</span></li><li><a href="https://store.steampowered.com/app/397540/" target="_blank" rel="noopener noreferrer">《无主之地 3》</a><span>L2</span></li><li><a href="https://store.steampowered.com/app/881100/" target="_blank" rel="noopener noreferrer">《Noita》</a><span>L2</span></li><li><a href="https://store.steampowered.com/app/1997040/" target="_blank" rel="noopener noreferrer">《Marvel Snap》</a><span>L2</span></li><li><a href="https://store.steampowered.com/app/2379780/" target="_blank" rel="noopener noreferrer">《小丑牌》</a><span>L2</span></li><li><a href="https://store.steampowered.com/app/427520/" target="_blank" rel="noopener noreferrer">《异星工厂》</a><span>L2</span></li><li><a href="https://store.steampowered.com/app/230410/" target="_blank" rel="noopener noreferrer">《星际战甲》</a><span>L2</span></li><li><a href="https://store.steampowered.com/app/292030/" target="_blank" rel="noopener noreferrer">《巫师 3：狂猎》</a><span>L2</span></li><li><a href="https://store.steampowered.com/app/440/" target="_blank" rel="noopener noreferrer">《军团要塞 2》</a><span>L2</span></li><li><a href="https://store.steampowered.com/app/2064650/" target="_blank" rel="noopener noreferrer">《幻塔》</a><span>L2</span></li><li><a href="https://store.steampowered.com/app/761890/" target="_blank" rel="noopener noreferrer">《阿尔比恩 Online》</a><span>L2</span></li><li><a href="https://store.steampowered.com/app/250900/" target="_blank" rel="noopener noreferrer">《以撒的结合：重生》</a><span>L3</span></li><li><a href="https://store.steampowered.com/app/268500/" target="_blank" rel="noopener noreferrer">《XCOM 2》</a><span>L3</span></li><li><a href="https://store.steampowered.com/app/590380/" target="_blank" rel="noopener noreferrer">《陷阵之志》</a><span>L3</span></li><li><a href="https://store.steampowered.com/app/1043810/" target="_blank" rel="noopener noreferrer">《战术破门巫师》</a><span>L3</span></li><li><a href="https://store.steampowered.com/app/570/" target="_blank" rel="noopener noreferrer">《Dota 2》</a><span>L3</span></li><li><a href="https://store.steampowered.com/app/289070/" target="_blank" rel="noopener noreferrer">《文明 6》</a><span>L3</span></li><li><a href="https://store.steampowered.com/app/1085660/" target="_blank" rel="noopener noreferrer">《命运 2》</a><span>L3</span></li><li><a href="https://store.steampowered.com/app/1714040/" target="_blank" rel="noopener noreferrer">《超级自动宠物》</a><span>L3</span></li><li><a href="https://store.steampowered.com/app/262060/" target="_blank" rel="noopener noreferrer">《暗黑地牢》</a><span>L3</span></li><li><a href="https://store.steampowered.com/app/753640/" target="_blank" rel="noopener noreferrer">《星际拓荒》</a><span>L3</span></li><li><a href="https://store.steampowered.com/app/945360/" target="_blank" rel="noopener noreferrer">《Among Us》</a><span>L3</span></li><li><a href="https://store.steampowered.com/app/367520/" target="_blank" rel="noopener noreferrer">《空洞骑士》</a><span>L4</span></li><li><a href="https://store.steampowered.com/app/620/" target="_blank" rel="noopener noreferrer">《传送门 2》</a><span>L4</span></li><li><a href="https://store.steampowered.com/app/578080/" target="_blank" rel="noopener noreferrer">《绝地求生》</a><span>L4</span></li><li><a href="https://store.steampowered.com/app/264710/" target="_blank" rel="noopener noreferrer">《深海迷航》</a><span>L4</span></li><li><a href="https://store.steampowered.com/app/1172380/" target="_blank" rel="noopener noreferrer">《星球大战 绝地：陨落的武士团》</a><span>L4</span></li><li><a href="https://store.steampowered.com/app/550/" target="_blank" rel="noopener noreferrer">《求生之路 2》</a><span>L4</span></li><li><a href="https://store.steampowered.com/app/1167630/" target="_blank" rel="noopener noreferrer">《拆迁》</a><span>L4</span></li><li><a href="https://store.steampowered.com/app/2767030/" target="_blank" rel="noopener noreferrer">《漫威争锋》</a><span>L4</span></li><li><a href="https://store.steampowered.com/app/892970/" target="_blank" rel="noopener noreferrer">《英灵神殿》</a><span>L4</span></li><li><a href="https://store.steampowered.com/app/1808500/" target="_blank" rel="noopener noreferrer">《ARC Raiders》</a><span>L4</span></li><li><a href="https://store.steampowered.com/app/1649240/" target="_blank" rel="noopener noreferrer">《死亡回归》</a><span>L5</span></li><li><a href="https://store.steampowered.com/app/1145360/" target="_blank" rel="noopener noreferrer">《哈迪斯》</a><span>L5</span></li><li><a href="https://store.steampowered.com/app/8500/" target="_blank" rel="noopener noreferrer">《星战前夜》</a><span>L5</span></li><li><a href="https://store.steampowered.com/app/238960/" target="_blank" rel="noopener noreferrer">《流放之路》</a><span>L5</span></li><li><a href="https://store.steampowered.com/app/1364780/" target="_blank" rel="noopener noreferrer">《街头霸王 6》</a><span>L5</span></li><li><a href="https://store.steampowered.com/app/1422450/" target="_blank" rel="noopener noreferrer">《Deadlock》</a><span>L5</span></li><li><a href="https://store.steampowered.com/app/2437170/" target="_blank" rel="noopener noreferrer">《神之浩劫 2》</a><span>L5</span></li><li><a href="https://store.steampowered.com/app/1537830/" target="_blank" rel="noopener noreferrer">《迪士尼无限飞车》</a><span>L5</span></li><li><a href="https://store.steampowered.com/app/39210/" target="_blank" rel="noopener noreferrer">《最终幻想 14》</a><span>L5</span></li><li><a href="https://store.steampowered.com/app/356190/" target="_blank" rel="noopener noreferrer">《中土世界：战争之影》</a><span>L5</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="v-footer">
+  <div class="v-wrap v-footer__grid">
+    <div class="v-footer__intro">
+      <a class="v-brand" href="../../lexicon/"><span class="v-brand__orb" aria-hidden="true"><i></i></span><span>LUDOS</span></a>
+      <p>把 64 个玩法机制，做成 64 帧可以按层浏览的画面。正文为 AI 起草的初稿，每张画面来自对应游戏的官方商店素材。</p>
+    </div>
+    <nav class="v-footer__col" aria-label="浏览">
+      <p class="v-footer__h">浏览</p>
+      <a href="../../lexicon/">精选 12 帧</a><a href="../../lexicon/browse/">全部 64 个机制</a><a href="../../graph/">机制星图</a><a href="../../timeline/">时间线</a>
+    </nav><nav class="v-footer__col" aria-label="工具">
+      <p class="v-footer__h">工具</p>
+      <a href="../../charts/">玩法榜单</a><a href="../../reactor/">组合反应堆</a><a href="../../labs/">实验室</a><a href="../../resources/">资料库</a>
+    </nav><nav class="v-footer__col" aria-label="依据">
+      <p class="v-footer__h">依据</p>
+      <a href="../../method/">方法与可信度</a><a href="../../api/">JSON 接口</a><a href="../../llms.txt">llms.txt</a>
+    </nav>
+  </div>
+  <div class="v-wrap v-footer__base">
+    <p>静态生成 · 无追踪脚本 · 无 Cookie · 无外部字体请求 · 构建于 2026年12月27日</p>
+    <p>游戏画面与商标版权归各游戏发行商所有，仅用于机制说明与评论引用，并附 Steam 商店出处。</p>
+  </div>
+  <div class="v-footer__wordmark" aria-hidden="true">LUDOS</div>
+</footer>
+
+<div class="v-search" id="v-search" hidden>
+  <div class="v-search__scrim" data-search-close></div>
+  <div class="v-search__panel" role="dialog" aria-modal="true" aria-label="搜索全部机制">
+    <div class="v-search__bar">
+      <svg class="v-ic " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="v-search-input" type="search" placeholder="搜机制、层级、游戏或问题…" autocomplete="off" spellcheck="false" aria-label="搜索机制">
+      <button class="v-search__esc" type="button" data-search-close aria-label="关闭搜索">ESC</button>
+    </div>
+    <ul class="v-search__list" id="v-search-list" role="listbox" aria-label="搜索结果"></ul>
+    <p class="v-search__foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></p>
+  </div>
+</div>
+<script type="module" src="../../assets/visual.js"></script>
+</body>
+</html>

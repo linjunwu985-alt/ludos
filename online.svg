@@ -6,6 +6,6 @@
 <rect x="1" y="1" width="458" height="54" rx="27" fill="url(#bg)" stroke="url(#g)" stroke-width="1.5"/>
 <circle cx="34" cy="28" r="11" fill="#6EA8FF" fill-opacity=".16" stroke="#8BB8FF" stroke-opacity=".5"/>
 <path d="M34 22.5v11M28.5 28h11M30 23.8c2.8 2.1 5.5 2.1 8 0M30 32.2c2.8-2.1 5.5-2.1 8 0" stroke="#9CC0FF" stroke-width="1.3" stroke-linecap="round"/>
-<text x="57" y="33" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#F5F7FF">在线访问 · LUDOS · 游戏玩法知识库</text>
+<text x="57" y="33" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#F5F7FF">在线访问 · LUDOS · 玩法机制视觉图谱</text>
 <text x="438" y="34" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#9CC0FF">↗</text>
 </svg>

@@ -1,5 +1,5 @@
 // Builds the whole site in memory. build.mjs (CLI) and the test-suite both call buildAll().
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { performance } from "node:perf_hooks";
@@ -7,7 +7,7 @@ import { mechanics, layers, stats, rules, resources, byId, charts, platformChart
 import { setBuildLabel } from "./lib/layout.mjs";
 import { toMarkdown } from "./lib/markdown.mjs";
 import { tokensCss } from "./lib/tokens.mjs";
-import { homePage, lexiconPage, mechanicPage } from "./pages/core.mjs";
+import { rootRedirectPage, lexiconPage, lexiconBrowsePage, mechanicPage, lexiconSearchIndex } from "./pages/visual.mjs";
 import { graphPage, timelinePage, reactorPage, labsPage, labUncertaintyPage, labTimingPage } from "./pages/tools.mjs";
 import { resourcesPage, methodPage, apiPage, notFoundPage } from "./pages/info.mjs";
 import { chartsPage, platformPage } from "./pages/charts.mjs";
@@ -36,8 +36,9 @@ export function buildAll() {
   const pages = [];
   const add = (url, content) => pages.push({ url, html: content.s ?? String(content) });
 
-  add("index.html", homePage());
+  add("index.html", rootRedirectPage());
   add("lexicon/index.html", lexiconPage());
+  add("lexicon/browse/index.html", lexiconBrowsePage());
   for (const m of mechanics) add(`lexicon/${m.id}/index.html`, mechanicPage(m));
   add("graph/index.html", graphPage());
   add("timeline/index.html", timelinePage());
@@ -164,7 +165,13 @@ export function buildAll() {
     { url: "assets/models.js", content: read("src/lib/models.mjs") },
     { url: "assets/rules.js", content: read("src/lib/rules.mjs") },
     { url: "assets/mark.svg", content: read("src/static/mark.svg") },
-    ...["app.js", "reactor.js", "lab-uncertainty.js", "lab-timing.js", "charts.js"].map((f) => ({ url: `assets/${f}`, content: read(`src/static/${f}`) }))
+    { url: "assets/og-cover.jpg", content: readFileSync(join(ROOT, "src/static/og-cover.jpg")) },
+    { url: "assets/lexicon-index.json", content: lexiconSearchIndex() },
+    ...["app.js", "visual.js", "visual.css", "reactor.js", "lab-uncertainty.js", "lab-timing.js", "charts.js"].map((f) => ({ url: `assets/${f}`, content: read(`src/static/${f}`) })),
+    ...["roboto-latin-wght-normal.woff2", "roboto-latin-ext-wght-normal.woff2"].map((f) => ({ url: `assets/fonts/${f}`, content: readFileSync(join(ROOT, "src/static/fonts", f)) })),
+    ...readdirSync(join(ROOT, "src/static/img/lexicon"))
+      .filter((f) => f.endsWith(".webp"))
+      .map((f) => ({ url: `assets/img/lexicon/${f}`, content: readFileSync(join(ROOT, "src/static/img/lexicon", f)) }))
   ];
 
   const bytes = (s) => Buffer.byteLength(s, "utf8");
@@ -198,7 +205,7 @@ function llmsTxt(list) {
     "- 引用时带上编号和状态，例如 parry-deflection（未核验）。",
     "",
     "## 可选页面",
-    `- [词库](lexicon/)`,
+    `- [词库精选](lexicon/) 与 [全部 64 个机制](lexicon/browse/)`,
     `- [组合反应堆](reactor/) 与 [规则 JSON](api/v1/rules.json)`,
     `- [不确定性实验室](labs/uncertainty/)、[时机沙盒](labs/timing/)`,
     `- [Steam 榜单与机制](charts/) 与 [榜单 JSON](api/v1/charts.json)（机制匹配是按标签和简介推断的，basis 字段写明依据）`,

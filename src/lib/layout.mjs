@@ -61,7 +61,7 @@ export const setBuildLabel = (label) => {
  * @param {{depth?:number, title?:string, description:string, body:object, active?:string, scripts?:string[], head?:object, reveal?:boolean}} o
  * `reveal` opts a page into scroll-triggered entrances. Only the home page uses it; reading pages are simply there.
  */
-export function page({ depth = 0, title = "", description, body, active = "", scripts = [], head = "", reveal = false }) {
+export function page({ depth = 0, title = "", description, body, active = "", scripts = [], head = "", reveal = false, bodyClass = "" }) {
   const r = "../".repeat(depth);
   const fullTitle = title ? `${title} · LUDOS` : "LUDOS · 游戏玩法知识库";
   return html`<!doctype html>
@@ -82,7 +82,7 @@ export function page({ depth = 0, title = "", description, body, active = "", sc
 ${raw('<script>try{var t=localStorage.getItem("ludos-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>')}
 ${head}
 </head>
-<body${reveal ? raw(' data-reveal="1"') : ""}>
+<body${bodyClass ? raw(` class="${bodyClass}"`) : ""}${reveal ? raw(' data-reveal="1"') : ""}>
 <a class="skip" href="#main">跳到正文</a>
 ${nav(r, active)}
 <main id="main">${body}</main>

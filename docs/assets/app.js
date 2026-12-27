@@ -1,57 +1,18 @@
-// LUDOS shared client script: theme, lexicon filter, copy, reveal, star-map focus.
+// LUDOS legacy-pages script: theme, copy, reveal, star-map focus. (The visual lexicon uses visual.js.)
 const root = document.documentElement;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ---- theme: follow the system until the visitor picks one ----
+// Gallery pages (the lexicon) are dark by default, so the first click there must go to light.
+const galleryDefaultDark = document.body.classList.contains("page-gallery");
 for (const btn of document.querySelectorAll("[data-theme-toggle]")) {
   btn.addEventListener("click", () => {
-    const dark = root.dataset.theme ? root.dataset.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark";
+    const current = root.dataset.theme ?? (galleryDefaultDark || window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.theme = current === "dark" ? "light" : "dark";
     try {
       localStorage.setItem("ludos-theme", root.dataset.theme);
     } catch {
       /* storage unavailable: the choice lasts for this page only */
-    }
-  });
-}
-
-// ---- lexicon: text search + layer filter ----
-const q = document.getElementById("q");
-if (q) {
-  const seg = document.getElementById("layer-seg");
-  const cards = [...document.querySelectorAll(".mcard")];
-  const sections = [...document.querySelectorAll("[data-layer-section]")];
-  const count = document.getElementById("count");
-  const empty = document.getElementById("empty");
-  let layer = "";
-  const apply = () => {
-    const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    let shown = 0;
-    for (const card of cards) {
-      const show = (!layer || card.dataset.layer === layer) && terms.every((t) => card.dataset.search.includes(t));
-      card.hidden = !show;
-      if (show) shown += 1;
-    }
-    for (const s of sections) s.hidden = !s.querySelector(".mcard:not([hidden])");
-    count.textContent = `显示 ${shown} 个，一共 ${cards.length} 个`;
-    empty.hidden = shown !== 0;
-  };
-  q.addEventListener("input", apply);
-  seg.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-layer]");
-    if (!b) return;
-    layer = b.dataset.layer;
-    for (const x of seg.querySelectorAll(".seg-btn")) x.classList.toggle("is-on", x === b);
-    apply();
-  });
-  const initial = new URLSearchParams(location.search).get("q");
-  if (initial) q.value = initial;
-  apply();
-  document.addEventListener("keydown", (e) => {
-    const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName ?? "");
-    if (e.key === "/" && !typing) {
-      e.preventDefault();
-      q.focus();
     }
   });
 }
