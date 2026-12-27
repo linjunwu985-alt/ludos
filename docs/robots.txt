@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://linjunwu985-alt.github.io/ludos/sitemap.xml
