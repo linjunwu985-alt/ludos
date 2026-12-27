@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { buildAll } from "../src/build.mjs";
 import { mechanics, layers } from "../src/lib/data.mjs";
 import { CURATED, FEATURED_IDS, curatedFor } from "../src/lib/curated.mjs";
+import { LQIP } from "../src/lib/lqip.mjs";
 
 const built = buildAll();
 const landing = built.pages.find((p) => p.url === "lexicon/index.html").html;
@@ -66,4 +67,12 @@ test("visual shell ships self-hosted Roboto, OG cover, landing ruler and footer 
   assert.ok(landing.includes('class="v-footer__wordmark"'), "wordmark on landing");
   assert.ok(landing.includes("assets/og-cover.jpg"), "OG image meta");
   assert.ok(!browse.includes('id="v-ruler"'), "no ruler on inner pages");
+});
+
+test("every mechanic has a blurred LQIP placeholder wired into landing, browse and detail visuals", () => {
+  for (const m of mechanics) assert.ok(LQIP[m.id]?.startsWith("data:image/webp;base64,"), `${m.id}: LQIP`);
+  for (const id of FEATURED_IDS) assert.ok(landing.includes(`background-image:url('${LQIP[id]}')`), `${id}: frame LQIP`);
+  for (const m of mechanics) assert.ok(browse.includes(`background-image:url('${LQIP[m.id]}')`), `${m.id}: tile LQIP`);
+  const detail = built.pages.find((p) => p.url === "lexicon/parry-deflection/index.html").html;
+  assert.ok(detail.includes(`background-image:url('${LQIP["parry-deflection"]}')`), "detail LQIP");
 });

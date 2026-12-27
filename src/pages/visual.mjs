@@ -7,6 +7,7 @@ import { stateFlow, resourceFlow } from "../lib/viz.mjs";
 import { gamesUsing, strengthOf, platformGamesUsing } from "../lib/chartData.mjs";
 import { FEATURED_IDS, LAYER_TAG, curatedFor, imagePath, steamUrl } from "../lib/curated.mjs";
 import { BUILD_LABEL } from "../lib/layout.mjs";
+import { LQIP } from "../lib/lqip.mjs";
 
 // ---------------------------------------------------------------- icons + brand
 const ICONS = {
@@ -190,7 +191,7 @@ const frameCard = ({ m, index }) => {
         <span class="v-plate__credit">画面 · 《${c.zh}》</span>
       </div>
     </div>
-    <figure class="v-plate__cover" style="--pos:${c.pos}">
+    <figure class="v-plate__cover" style="--pos:${c.pos};background-image:url('${LQIP[m.id] ?? ""}')">
       <img src="../${imagePath(m.id)}" alt="${m.name}的画面参考：《${c.zh}》官方主视觉" loading="lazy" decoding="async" draggable="false">
     </figure>
     <span class="v-plate__shade" aria-hidden="true"></span>
@@ -274,7 +275,7 @@ const searchBlob = (m) => {
 const tile = (m) => {
   const c = curatedFor(m);
   return html`<a class="v-tile ln-${m.layer}" href="../${m.id}/" data-b-layer="${m.layer}" data-search="${searchBlob(m)}">
-  <span class="v-tile__media">
+  <span class="v-tile__media" style="background-image:url('${LQIP[m.id] ?? ""}')">
     <img src="../../${imagePath(m.id)}" alt="《${c.zh}》官方主视觉" loading="lazy" decoding="async" draggable="false">
     <span class="v-tile__code">${m.layer}</span>
   </span>
@@ -418,7 +419,7 @@ export function mechanicPage(m) {
     </header>
 
     <figure class="v-doc-hero ln-${L.id}">
-      <div class="v-doc-hero__media">
+      <div class="v-doc-hero__media" style="background-image:url('${LQIP[m.id] ?? ""}');background-position:${c.pos}">
         <img src="../../${imagePath(m.id)}" alt="${m.name}的画面参考：《${c.zh}》官方主视觉" width="1920" height="620" decoding="async">
       </div>
       <figcaption>
