@@ -705,7 +705,9 @@
             top = plate.getBoundingClientRect().top + window.scrollY - navH - 16;
           }
         }
-        window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+        // Instant jump: smooth-scrolling across thousands of pixels used to drag every lazy image
+        // through the viewport and decode it along the way.
+        window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
       });
       ruler.appendChild(b);
       return b;
