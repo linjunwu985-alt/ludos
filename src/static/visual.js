@@ -44,7 +44,9 @@
     });
   }
 
-  // ---------------------------------------------------------------- hero canvas: starfield + dotted horizon
+  // ---------------------------------------------------------------- hero canvas: static starfield + dotted horizon
+  // Painted once per resize / theme change. A continuous 60fps canvas on a Retina display was
+  // costing more than the rest of the page combined, so the backdrop is intentionally still.
   function initHeroField() {
     const hero = document.querySelector(".v-hero");
     const canvas = document.getElementById("v-hero-canvas");
@@ -59,19 +61,8 @@
     let globe = null;
     let globeW = 0;
     let globeH = 0;
-    let raf = 0;
-    let running = false;
-    let visible = true;
-    let scrolling = false;
-    let scrollProgress = 0;
-    let pointerX = 0;
-    let pointerY = 0;
-    let pointerTX = 0;
-    let pointerTY = 0;
-    let pointerActive = false;
     let geo = { cx: 0, cy: 0, R: 0, apexY: 0 };
     let beacons = [];
-    let lastT = 0;
 
     const rnd = (() => {
       let s = 20261227;
@@ -92,8 +83,7 @@
             star: "rgba(205,228,255,",
             starBlue: "rgba(108,139,255,",
             starMax: 0.85,
-            dotAlpha: 0.82,
-            horizon: "rgba(96,150,255,0.50)"
+            dotAlpha: 0.82
           }
         : {
             sky: ["rgba(59,110,246,0.20)", "rgba(59,110,246,0.10)", "rgba(35,56,201,0.03)", "rgba(245,247,251,0)"],
@@ -103,22 +93,19 @@
             star: "rgba(35,56,201,",
             starBlue: "rgba(35,56,201,",
             starMax: 0.42,
-            dotAlpha: 0.5,
-            horizon: "rgba(59,110,246,0.26)"
+            dotAlpha: 0.5
           };
     };
 
     const makeStars = () => {
       stars = [];
-      const count = w < 700 ? 64 : w < 1100 ? 110 : 150;
+      const count = w < 700 ? 44 : w < 1100 ? 72 : 100;
       for (let i = 0; i < count; i++) {
         stars.push({
           x: rnd(),
           y: rnd() * 0.74,
           r: 0.45 + rnd() * 1.15,
-          a: 0.18 + rnd() * 0.62,
-          s: 0.5 + rnd() * 1.7,
-          p: rnd() * Math.PI * 2,
+          a: 0.2 + rnd() * 0.62,
           blue: rnd() > 0.72,
           big: rnd() > 0.93
         });
@@ -210,7 +197,7 @@
       g.stroke();
       g.restore();
 
-      // bright beacon points riding the crown
+      // bright beacons riding the crown
       const beaconDefs = [
         [-0.24, 0.2, 1.0],
         [0.2, 0.12, 0.85],
@@ -221,7 +208,7 @@
       for (const [fx, fy, scale] of beaconDefs) {
         const bx = cx + fx * w;
         const by = apexY + fy * (h - apexY);
-        beacons.push({ x: bx, y: by, s: scale, p: rnd() * Math.PI * 2 });
+        beacons.push({ x: bx, y: by, s: scale });
         g.save();
         g.shadowColor = dark ? "rgba(150,200,255,0.95)" : "rgba(59,110,246,0.7)";
         g.shadowBlur = 16;
@@ -233,35 +220,15 @@
       }
     };
 
-    const resize = () => {
-      const rect = hero.getBoundingClientRect();
-      w = Math.max(rect.width, 320);
-      h = Math.max(rect.height, 480);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      makeStars();
-      buildGlobe();
-      draw(performance.now(), true);
-    };
-
-    const draw = (now, force = false) => {
-      const t = (now - 0) / 1000;
+    const draw = () => {
       const dark = !isLight();
       const pal = palette();
-      pointerX += (pointerTX - pointerX) * 0.055;
-      pointerY += (pointerTY - pointerY) * 0.055;
-
       ctx.clearRect(0, 0, w, h);
       const cx = w / 2;
       const apexY = geo.apexY || h * 0.54;
-      const shiftY = -scrollProgress * 54;
 
       // sky bloom above the horizon
-      const bloom = ctx.createRadialGradient(cx, apexY + shiftY + 10, 10, cx, apexY + shiftY + 10, Math.max(w * 0.58, 520));
+      const bloom = ctx.createRadialGradient(cx, apexY + 10, 10, cx, apexY + 10, Math.max(w * 0.58, 520));
       bloom.addColorStop(0, pal.sky[0]);
       bloom.addColorStop(0.3, pal.sky[1]);
       bloom.addColorStop(0.62, pal.sky[2]);
@@ -271,10 +238,9 @@
 
       // stars
       for (const st of stars) {
-        const tw = reduceMotion ? 0.75 : 0.62 + 0.38 * Math.sin(t * st.s + st.p);
-        const sx = st.x * w + pointerX * 14 * (0.3 + st.r);
-        const sy = st.y * h + pointerY * 8 * (0.3 + st.r) - scrollProgress * 16;
-        const a = Math.min(1, st.a * tw * pal.starMax);
+        const sx = st.x * w;
+        const sy = st.y * h;
+        const a = Math.min(1, st.a * 0.82 * pal.starMax);
         ctx.fillStyle = `${st.blue ? pal.starBlue : pal.star}${a.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(sx, sy, st.r, 0, Math.PI * 2);
@@ -291,20 +257,15 @@
         }
       }
 
-      // dotted planet layer with gentle pointer parallax
-      if (globe) {
-        const ox = (pointerX * -20) - 90;
-        const oy = pointerY * -8 + shiftY;
-        ctx.drawImage(globe, ox, oy, globeW, globeH);
-      }
+      // dotted planet layer
+      if (globe) ctx.drawImage(globe, -90, 0, globeW, globeH);
 
-      // pulsing beacons
+      // beacons on the crown
       if (beacons.length && geo.cx) {
-        const padDx = (pointerX * -20) - 90;
         for (const b of beacons) {
-          const x = b.x - 90 + padDx + 90;
-          const y = b.y + pointerY * -8 + shiftY;
-          const pulse = reduceMotion ? 0.55 : 0.55 + 0.45 * Math.sin(t * 1.35 + b.p);
+          const x = b.x - 90;
+          const y = b.y;
+          const pulse = 0.72;
           const glowR = (10 + 14 * pulse) * b.s;
           const gr = ctx.createRadialGradient(x, y, 0, x, y, glowR);
           gr.addColorStop(0, dark ? `rgba(190,224,255,${0.55 * pulse})` : `rgba(35,56,201,${0.32 * pulse})`);
@@ -325,58 +286,22 @@
           ctx.stroke();
         }
       }
-
-      if (force) return;
     };
 
-    const loop = (now) => {
-      if (!running) return;
-      if (now - lastT > 24) {
-        lastT = now;
-        draw(now);
-      }
-      raf = requestAnimationFrame(loop);
-    };
-
-    const syncRunning = () => {
-      const should = visible && !document.hidden && !reduceMotion;
-      if (should && !running) {
-        running = true;
-        raf = requestAnimationFrame(loop);
-      } else if (!should && running) {
-        running = false;
-        cancelAnimationFrame(raf);
-        if (reduceMotion) draw(performance.now(), true);
-      }
-    };
-
-    const onPointerMove = (e) => {
-      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+    const resize = () => {
       const rect = hero.getBoundingClientRect();
-      pointerTX = (e.clientX - rect.left) / rect.width - 0.5;
-      pointerTY = (e.clientY - rect.top) / rect.height - 0.5;
-    };
-    const onPointerLeave = () => {
-      pointerTX = 0;
-      pointerTY = 0;
-    };
-
-    const onScroll = () => {
-      if (scrolling) return;
-      scrolling = true;
-      requestAnimationFrame(() => {
-        scrolling = false;
-        const rect = hero.getBoundingClientRect();
-        const span = Math.max(rect.height * 0.86, 1);
-        scrollProgress = Math.max(0, Math.min(1.1, -rect.top / span));
-        if (!reduceMotion) {
-          const shift = Math.min(1, scrollProgress) * 70;
-          const op = Math.max(0.12, 1 - scrollProgress * 1.1);
-          hero.style.setProperty("--hero-shift", shift.toFixed(1));
-          hero.style.setProperty("--hero-opacity", op.toFixed(3));
-        }
-        if (!running) draw(performance.now(), true);
-      });
+      w = Math.max(rect.width, 320);
+      h = Math.max(rect.height, 480);
+      // 1.5x keeps the dots crisp without allocating a full Retina (4x pixel) canvas.
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      makeStars();
+      buildGlobe();
+      draw();
     };
 
     let resizeRaf = 0;
@@ -385,29 +310,32 @@
       resizeRaf = requestAnimationFrame(resize);
     };
 
-    hero.addEventListener("pointermove", onPointerMove, { passive: true });
-    hero.addEventListener("pointerleave", onPointerLeave, { passive: true });
+    // Only the hero copy fades/slides on scroll; the canvas itself is not repainted.
+    let scrollRaf = 0;
+    const onScroll = () => {
+      if (scrollRaf || reduceMotion) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        const rect = hero.getBoundingClientRect();
+        if (rect.bottom < 0) return;
+        const span = Math.max(rect.height * 0.86, 1);
+        const p = Math.max(0, Math.min(1.1, -rect.top / span));
+        hero.style.setProperty("--hero-shift", (Math.min(1, p) * 70).toFixed(1));
+        hero.style.setProperty("--hero-opacity", Math.max(0.12, 1 - p * 1.1).toFixed(3));
+      });
+    };
+
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", scheduleResize, { passive: true });
     if (window.ResizeObserver) new ResizeObserver(scheduleResize).observe(hero);
-    if (window.IntersectionObserver) {
-      new IntersectionObserver(
-        (entries) => {
-          visible = entries.some((e) => e.isIntersecting);
-          syncRunning();
-        },
-        { rootMargin: "80px 0px", threshold: 0.01 }
-      ).observe(hero);
-    }
-    document.addEventListener("visibilitychange", syncRunning);
 
     onThemeChange = () => {
+      makeStars();
       buildGlobe();
-      draw(performance.now(), true);
+      draw();
     };
 
     resize();
-    syncRunning();
   }
 
   // ---------------------------------------------------------------- hero keyword rotator
@@ -681,45 +609,43 @@
     const plates = [...deck.querySelectorAll("[data-frame]")];
     if (!plates.length) return;
     let raf = 0;
+    let layoutRaf = 0;
+    let sticky = false;
+    let stickyTop = 0;
+    let heights = [];
+    // Layout reads are cached on resize; each scroll frame batches all reads before any writes
+    // so the browser only lays out once instead of once per card.
+    const refreshLayout = () => {
+      layoutRaf = 0;
+      sticky = getComputedStyle(plates[0]).position === "sticky";
+      stickyTop = parseFloat(getComputedStyle(plates[0]).top) || 0;
+      heights = plates.map((p) => p.offsetHeight || 1);
+      schedule();
+    };
+    const scheduleLayout = () => {
+      if (!layoutRaf) layoutRaf = requestAnimationFrame(refreshLayout);
+    };
     const measure = () => {
       raf = 0;
-      const first = plates[0];
-      if (getComputedStyle(first).position !== "sticky") {
+      if (!sticky) {
         for (const p of plates) p.style.removeProperty("--cover");
         return;
       }
-      const stickyTop = parseFloat(getComputedStyle(first).top) || 0;
-      for (let i = 0; i < plates.length; i++) {
-        const p = plates[i];
-        const next = plates[i + 1];
-        if (!next) {
-          p.style.setProperty("--cover", "0");
-          continue;
-        }
-        const height = p.offsetHeight || 1;
-        const covered = Math.min(1, Math.max(0, (stickyTop + height - next.getBoundingClientRect().top) / height));
-        p.style.setProperty("--cover", covered.toFixed(4));
+      const tops = plates.map((p) => p.getBoundingClientRect().top);
+      const next = [];
+      for (let i = 0; i < plates.length - 1; i++) {
+        const height = heights[i] || 1;
+        next.push(Math.min(1, Math.max(0, (stickyTop + height - tops[i + 1]) / height)).toFixed(4));
       }
+      for (let i = 0; i < plates.length - 1; i++) plates[i].style.setProperty("--cover", next[i]);
+      plates[plates.length - 1].style.setProperty("--cover", "0");
     };
-    const schedule = () => {
+    function schedule() {
       if (!raf) raf = requestAnimationFrame(measure);
-    };
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
-    measure();
-    for (const p of plates) {
-      const surface = p.querySelector(".v-plate__surface");
-      surface?.addEventListener(
-        "pointermove",
-        (e) => {
-          if (e.pointerType !== "mouse") return;
-          const rect = surface.getBoundingClientRect();
-          surface.style.setProperty("--gx", `${e.clientX - rect.left}px`);
-          surface.style.setProperty("--gy", `${e.clientY - rect.top}px`);
-        },
-        { passive: true }
-      );
     }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", scheduleLayout, { passive: true });
+    refreshLayout();
   }
 
   // ---------------------------------------------------------------- landing progress ruler
@@ -785,22 +711,33 @@
       return b;
     });
     let raf = 0;
+    let layout = null;
+    let lastActive = -1;
+    const measureLayout = () => {
+      const cs = getComputedStyle(plates[0]);
+      const sticky = cs.position === "sticky";
+      const stickyTop = parseFloat(cs.top) || 0;
+      const margin = parseFloat(cs.marginBottom) || 14;
+      const outro = document.querySelector(".v-outro");
+      layout = {
+        sticky,
+        stickyTop,
+        step: plates[0].offsetHeight + margin,
+        deckAbs: deck.getBoundingClientRect().top + window.scrollY,
+        outroAbs: outro ? outro.getBoundingClientRect().top + window.scrollY : Infinity
+      };
+    };
     const update = () => {
       raf = 0;
+      if (!layout) measureLayout();
       const vh = window.innerHeight;
-      const outro = document.querySelector(".v-outro");
-      const sticky = getComputedStyle(plates[0]).position === "sticky";
       let active = 0;
-      if (sticky) {
-        const deckAbs = deck.getBoundingClientRect().top + window.scrollY;
-        const stickyTop = parseFloat(getComputedStyle(plates[0]).top) || 0;
-        const margin = parseFloat(getComputedStyle(plates[0]).marginBottom) || 14;
-        const step = plates[0].offsetHeight + margin;
-        const start = deckAbs - stickyTop;
+      if (layout.sticky) {
+        const start = layout.deckAbs - layout.stickyTop;
         if (window.scrollY < start - vh * 0.16) active = 0;
         else {
-          active = Math.min(plates.length, Math.max(1, Math.floor((window.scrollY - start + step * 0.34) / step) + 1));
-          if (outro && outro.getBoundingClientRect().top < vh * 0.62) active = items.length - 1;
+          active = Math.min(plates.length, Math.max(1, Math.floor((window.scrollY - start + layout.step * 0.34) / layout.step) + 1));
+          if (window.scrollY + vh * 0.62 > layout.outroAbs) active = items.length - 1;
         }
       } else {
         let best = 0;
@@ -814,9 +751,11 @@
           }
         });
         active = best + 1;
-        if (window.scrollY < deck.getBoundingClientRect().top + window.scrollY - vh * 0.45) active = 0;
-        if (outro && outro.getBoundingClientRect().top < vh * 0.55) active = items.length - 1;
+        if (window.scrollY < layout.deckAbs - vh * 0.45) active = 0;
+        if (window.scrollY + vh * 0.55 > layout.outroAbs) active = items.length - 1;
       }
+      if (active === lastActive) return;
+      lastActive = active;
       btns.forEach((b, i) => {
         const on = i === active;
         b.classList.toggle("is-on", on);
@@ -824,11 +763,15 @@
         else b.removeAttribute("aria-current");
       });
     };
+    const onResize = () => {
+      layout = null;
+      schedule();
+    };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
     update();
   }
 

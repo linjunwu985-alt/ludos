@@ -480,10 +480,10 @@ body.v-page ::selection { background: color-mix(in srgb, var(--v-accent) 40%, tr
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(circle 360px at var(--gx, 50%) var(--gy, 50%), var(--v-accent-soft), transparent 72%);
+  background: radial-gradient(circle 420px at 30% 28%, var(--v-accent-soft), transparent 70%);
   transition: opacity 0.25s;
 }
-.v-plate:hover .v-plate__surface::before { opacity: 1; }
+.v-plate:hover .v-plate__surface::before { opacity: 0.85; }
 .v-plate__shade { position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; background: var(--v-bg); opacity: calc(var(--cover, 0) * 0.55); }
 .v-plate__body {
   display: flex;
