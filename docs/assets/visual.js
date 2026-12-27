@@ -749,14 +749,25 @@
       b.title = it.label;
       b.addEventListener("click", () => {
         let top = 0;
+        const warm = (from, to) => {
+          for (let i = from; i <= to; i++) {
+            const img = plates[i]?.querySelector("img");
+            if (!img || img.complete) continue;
+            img.loading = "eager";
+            const pre = new Image();
+            pre.src = img.currentSrc || img.src;
+          }
+        };
         if (it.kind === "top") top = 0;
         else if (it.kind === "end") {
           const outro = document.querySelector(".v-outro");
           if (!outro) return;
+          warm(Math.max(0, plates.length - 2), plates.length - 1);
           top = outro.getBoundingClientRect().top + window.scrollY - navH - 18;
         } else {
           const plate = plates[it.frame];
           if (!plate) return;
+          warm(it.frame, Math.min(plates.length - 1, it.frame + 1));
           const sticky = getComputedStyle(plate).position === "sticky";
           if (sticky) {
             const deckAbs = deck.getBoundingClientRect().top + window.scrollY;
